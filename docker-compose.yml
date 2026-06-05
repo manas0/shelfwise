@@ -1,0 +1,12 @@
+services:
+  shelfwise:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - shelfwise-data:/data
+    environment:
+      SHELFWISE_DB: /data/shelfwise.db
+
+volumes:
+  shelfwise-data:

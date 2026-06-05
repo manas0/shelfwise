@@ -1,0 +1,52 @@
+### Health check
+GET http://127.0.0.1:8000/health
+
+### Create a product
+POST http://127.0.0.1:8000/products
+Content-Type: application/json
+
+{
+  "sku": "NOTEBOOK-A5",
+  "name": "A5 Notebook",
+  "description": "Lined notebook",
+  "price_cents": 799,
+  "reorder_point": 20
+}
+
+### Create a warehouse
+POST http://127.0.0.1:8000/warehouses
+Content-Type: application/json
+
+{
+  "code": "main",
+  "name": "Main Warehouse",
+  "location": "New York, NY"
+}
+
+### Receive stock
+POST http://127.0.0.1:8000/inventory/receive
+Content-Type: application/json
+
+{
+  "sku": "NOTEBOOK-A5",
+  "warehouse_code": "main",
+  "quantity": 50,
+  "reason": "opening balance"
+}
+
+### Create order
+POST http://127.0.0.1:8000/orders
+Content-Type: application/json
+
+{
+  "warehouse_code": "main",
+  "customer_name": "Ada Lovelace",
+  "customer_email": "ada@example.com",
+  "lines": [{"sku": "NOTEBOOK-A5", "quantity": 2}]
+}
+
+### Reserve order
+POST http://127.0.0.1:8000/orders/ORD-000001/reserve
+
+### Ship order
+POST http://127.0.0.1:8000/orders/ORD-000001/ship
